@@ -1,0 +1,16 @@
+{
+  "name": "aramco-tasks-live",
+  "ownerId": "tea-d3fe91b7mgec73e4edag",
+  "type": "web_service",
+  "serviceDetails": {
+    "disk": {},
+    "env": "docker",
+    "envSpecificDetails": {
+      "dockerCommand": "",
+      "dockerContext": "./",
+      "dockerfilePath": "./Dockerfile"
+    },
+    "pullRequestPreviewsEnabled": false,
+    "region": "frankfurt"
+  }
+}
