@@ -1,0 +1,286 @@
+/* Header Styles */
+.header {
+  background: #1a1a1a;
+  color: white;
+  padding: 25mm 20mm 15mm 20mm;
+  border-bottom: 2px solid #000;
+}
+
+.header h1 {
+  font-size: 22pt;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+  margin-bottom: 6px;
+}
+
+.subtitle {
+  font-size: 11pt;
+  color: #b8b8b8;
+  font-weight: 400;
+}
+
+.confidentialStrip {
+  background: #c41e3a;
+  color: white;
+  padding: 8px 20mm;
+  font-size: 8pt;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+
+.metaSection {
+  padding: 15px 20mm;
+  background: #fafafa;
+  border-bottom: 1px solid #e5e5e5;
+  font-size: 9pt;
+}
+
+.metaGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 10px;
+}
+
+.metaItem {
+  display: flex;
+  gap: 8px;
+}
+
+.metaLabel {
+  font-weight: 600;
+  color: #1a1a1a;
+  min-width: 90px;
+}
+
+.metaValue {
+  color: #4a4a4a;
+}
+
+.content {
+  padding: 12mm 20mm 15mm 20mm;
+}
+
+/* Phase Styles */
+.phaseHeader {
+  background: #1a1a1a;
+  color: white;
+  padding: 8px 15px;
+  font-weight: 600;
+  font-size: 11pt;
+  margin: 15px 0 8px 0;
+  letter-spacing: 0.3px;
+}
+
+/* Task Row Styles */
+.taskRow {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 10px;
+  padding: 10px;
+  background: #fafafa;
+  border-left: 3px solid #1a1a1a;
+  transition: opacity 0.2s, background-color 0.2s;
+}
+
+.taskRow.completed {
+  opacity: 0.6;
+  background: #f0f0f0;
+}
+
+.taskCheckbox {
+  width: 20px;
+  height: 20px;
+  margin-right: 10px;
+  margin-top: 5px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.taskContent {
+  flex: 1;
+}
+
+.taskTitle {
+  font-size: 10pt;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin-bottom: 4px;
+}
+
+.taskRow.completed .taskTitle {
+  text-decoration: line-through;
+  color: #7a7a7a;
+}
+
+.taskResponsible {
+  font-size: 8pt;
+  color: #4a4a4a;
+  margin-bottom: 2px;
+}
+
+.taskDeadline {
+  font-size: 8pt;
+  color: #c41e3a;
+  font-weight: 600;
+}
+
+.badge {
+  display: inline-block;
+  padding: 2px 6px;
+  font-size: 7pt;
+  font-weight: 600;
+  border-radius: 2px;
+  text-transform: uppercase;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+  margin-left: 8px;
+}
+
+.badgeCritical {
+  background: #1a1a1a;
+  color: white;
+}
+
+.badgeHigh {
+  background: #4a4a4a;
+  color: white;
+}
+
+.badgeMedium {
+  background: #7a7a7a;
+  color: white;
+}
+
+/* Comment Styles */
+.commentToggle {
+  font-size: 8pt;
+  color: #4a4a4a;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-decoration: underline;
+  padding: 4px 0;
+  margin-top: 4px;
+  display: inline-block;
+}
+
+.commentToggle:hover {
+  color: #1a1a1a;
+}
+
+.commentSection {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid #e5e5e5;
+}
+
+.commentInputWrapper {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.commentTextarea {
+  flex: 1;
+  min-height: 60px;
+  padding: 8px;
+  font-size: 8pt;
+  font-family: 'Inter', sans-serif;
+  border: 1px solid #e5e5e5;
+  border-radius: 3px;
+  resize: vertical;
+  background: white;
+}
+
+.commentTextarea:focus {
+  outline: none;
+  border-color: #1a1a1a;
+}
+
+.commentAddBtn {
+  padding: 8px 16px;
+  background: #1a1a1a;
+  color: white;
+  border: none;
+  border-radius: 3px;
+  font-size: 8pt;
+  font-weight: 600;
+  cursor: pointer;
+  align-self: flex-start;
+  transition: background 0.2s;
+}
+
+.commentAddBtn:hover {
+  background: #2a2a2a;
+}
+
+.commentAddBtn:disabled {
+  background: #7a7a7a;
+  cursor: not-allowed;
+}
+
+.commentList {
+  margin-top: 10px;
+}
+
+.commentItem {
+  background: #f0f8ff;
+  border-left: 3px solid #4a90e2;
+  padding: 8px 10px;
+  margin-bottom: 8px;
+  border-radius: 3px;
+  font-size: 8pt;
+  position: relative;
+}
+
+.commentHeader {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 4px;
+  font-size: 7pt;
+  color: #7a7a7a;
+}
+
+.commentTimestamp {
+  font-weight: 600;
+}
+
+.commentDelete {
+  background: none;
+  border: none;
+  color: #c41e3a;
+  cursor: pointer;
+  font-size: 7pt;
+  padding: 0;
+  text-decoration: underline;
+}
+
+.commentDelete:hover {
+  color: #a01020;
+}
+
+.commentText {
+  color: #2a2a2a;
+  line-height: 1.4;
+  white-space: pre-wrap;
+}
+
+/* Footer */
+.footer {
+  background: #1a1a1a;
+  color: #b8b8b8;
+  padding: 15px 20mm;
+  font-size: 8pt;
+  border-top: 2px solid #000;
+  margin-top: 20px;
+}
+
+.footerNote {
+  padding-top: 12px;
+  border-top: 1px solid #2c2c2c;
+  font-size: 7pt;
+  color: #8a8a8a;
+  line-height: 1.4;
+  text-align: center;
+}

@@ -2,9 +2,8 @@
 
 import { useEffect, useState } from 'react'
 import { Task, Phase } from '@/types'
-import TaskRow from '@/components/TaskRow'
-import PhaseSection from '@/components/PhaseSection'
-import Header from '@/components/Header'
+import styles from './page.module.css'
+import { format } from 'date-fns'
 
 export default function Home() {
   const [tasks, setTasks] = useState<Task[]>([])
@@ -59,7 +58,7 @@ export default function Home() {
       })
 
       if (response.ok) {
-        await fetchTasks() // Refresh tasks to get updated comments
+        await fetchTasks()
       }
     } catch (error) {
       console.error('Error adding comment:', error)
@@ -73,14 +72,13 @@ export default function Home() {
       })
 
       if (response.ok) {
-        await fetchTasks() // Refresh tasks
+        await fetchTasks()
       }
     } catch (error) {
       console.error('Error deleting comment:', error)
     }
   }
 
-  // Group tasks by phase
   const phases: Phase[] = [
     {
       name: 'Phase 1: Initial Due Diligence & Document Gathering',
@@ -115,58 +113,193 @@ export default function Home() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="text-xl">Loading tasks...</div>
+      <div className="page">
+        <div style={{ padding: '40px', textAlign: 'center' }}>Loading tasks...</div>
       </div>
     )
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      <Header />
+    <div className="page">
+      {/* Confidential Strip */}
+      <div className={styles.confidentialStrip}>
+        ⚠️ CONFIDENTIAL — FOR INTERNAL USE ONLY
+      </div>
 
-      <main className="max-w-[1400px] mx-auto p-6">
-        <div className="bg-white rounded-lg shadow-sm border border-gray-200">
-          {/* Document Info */}
-          <div className="border-b border-gray-200 p-6">
-            <div className="grid grid-cols-3 gap-4 text-sm">
-              <div>
-                <div className="font-semibold text-gray-700">Created</div>
-                <div className="text-gray-600">Tuesday, 28 January 2025</div>
+      {/* Header */}
+      <div className={styles.header}>
+        <h1>Aramco Deal — Task List</h1>
+        <div className={styles.subtitle}>
+          Comprehensive Due Diligence & Verification Checklist
+        </div>
+      </div>
+
+      {/* Meta Section */}
+      <div className={styles.metaSection}>
+        <div className={styles.metaGrid}>
+          <div className={styles.metaItem}>
+            <span className={styles.metaLabel}>Created:</span>
+            <span className={styles.metaValue}>Tuesday, 28 January 2025</span>
+          </div>
+          <div className={styles.metaItem}>
+            <span className={styles.metaLabel}>Version:</span>
+            <span className={styles.metaValue}>1.0</span>
+          </div>
+          <div className={styles.metaItem}>
+            <span className={styles.metaLabel}>Document Type:</span>
+            <span className={styles.metaValue}>Task List</span>
+          </div>
+        </div>
+      </div>
+
+      {/* Content */}
+      <div className={styles.content}>
+        {phases.map((phase, index) => (
+          phase.tasks.length > 0 && (
+            <div key={index}>
+              <div className={styles.phaseHeader}>
+                {phase.name}
+                {phase.date && ` — ${phase.date}`}
               </div>
-              <div>
-                <div className="font-semibold text-gray-700">Version</div>
-                <div className="text-gray-600">1.0</div>
+
+              {phase.tasks.map((task) => (
+                <TaskRow
+                  key={task.taskId}
+                  task={task}
+                  onTaskUpdate={handleTaskUpdate}
+                  onCommentAdd={handleCommentAdd}
+                  onCommentDelete={handleCommentDelete}
+                />
+              ))}
+            </div>
+          )
+        ))}
+      </div>
+
+      {/* Footer */}
+      <div className={styles.footer}>
+        <div className={styles.footerNote}>
+          <strong>Document Classification: CONFIDENTIAL</strong><br />
+          Distribution restricted to authorized personnel only.<br />
+          This document contains proprietary and confidential information. Unauthorized disclosure is prohibited.
+        </div>
+      </div>
+    </div>
+  )
+}
+
+function TaskRow({ task, onTaskUpdate, onCommentAdd, onCommentDelete }: {
+  task: Task
+  onTaskUpdate: (taskId: string, isCompleted: boolean) => void
+  onCommentAdd: (taskId: string, text: string) => void
+  onCommentDelete: (commentId: string) => void
+}) {
+  const [showComments, setShowComments] = useState(task.comments.length > 0)
+  const [commentText, setCommentText] = useState('')
+
+  const handleSubmit = () => {
+    if (commentText.trim()) {
+      onCommentAdd(task.taskId, commentText)
+      setCommentText('')
+    }
+  }
+
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault()
+      handleSubmit()
+    }
+  }
+
+  const getPriorityBadge = (priority?: string) => {
+    if (!priority) return null
+
+    const badgeClass = {
+      CRITICAL: styles.badgeCritical,
+      HIGH: styles.badgeHigh,
+      MEDIUM: styles.badgeMedium
+    }[priority]
+
+    return (
+      <span className={`${styles.badge} ${badgeClass}`}>
+        {priority}
+      </span>
+    )
+  }
+
+  return (
+    <div className={`${styles.taskRow} ${task.isCompleted ? styles.completed : ''}`}>
+      <input
+        type="checkbox"
+        className={styles.taskCheckbox}
+        checked={task.isCompleted}
+        onChange={(e) => onTaskUpdate(task.taskId, e.target.checked)}
+      />
+
+      <div className={styles.taskContent}>
+        <div className={styles.taskTitle}>
+          {task.title}
+          {getPriorityBadge(task.priority)}
+        </div>
+
+        <div className={styles.taskResponsible}>
+          <strong>Responsible:</strong> {task.responsible}
+        </div>
+
+        <div className={styles.taskDeadline}>
+          <strong>Deadline:</strong> {task.deadline}
+        </div>
+
+        <button
+          className={styles.commentToggle}
+          onClick={() => setShowComments(!showComments)}
+        >
+          {showComments ? '− Hide Comments' : '+ Add Comment / Note'}
+          {task.comments.length > 0 && ` (${task.comments.length})`}
+        </button>
+
+        {showComments && (
+          <div className={styles.commentSection}>
+            {task.comments.length > 0 && (
+              <div className={styles.commentList}>
+                {task.comments.map((comment) => (
+                  <div key={comment.commentId} className={styles.commentItem}>
+                    <div className={styles.commentHeader}>
+                      <span className={styles.commentTimestamp}>
+                        {format(new Date(comment.timestamp), 'dd.MM.yyyy HH:mm')}
+                      </span>
+                      <button
+                        className={styles.commentDelete}
+                        onClick={() => onCommentDelete(comment.commentId)}
+                      >
+                        Delete
+                      </button>
+                    </div>
+                    <div className={styles.commentText}>{comment.text}</div>
+                  </div>
+                ))}
               </div>
-              <div>
-                <div className="font-semibold text-gray-700">Document Type</div>
-                <div className="text-gray-600">Task List</div>
-              </div>
+            )}
+
+            <div className={styles.commentInputWrapper}>
+              <textarea
+                className={styles.commentTextarea}
+                value={commentText}
+                onChange={(e) => setCommentText(e.target.value)}
+                onKeyDown={handleKeyDown}
+                placeholder="Add a comment or note... (Shift+Enter for new line, Enter to submit)"
+              />
+              <button
+                className={styles.commentAddBtn}
+                onClick={handleSubmit}
+                disabled={!commentText.trim()}
+              >
+                Add
+              </button>
             </div>
           </div>
-
-          {/* Phases and Tasks */}
-          {phases.map((phase, index) => (
-            <PhaseSection
-              key={index}
-              phase={phase}
-              onTaskUpdate={handleTaskUpdate}
-              onCommentAdd={handleCommentAdd}
-              onCommentDelete={handleCommentDelete}
-            />
-          ))}
-        </div>
-
-        {/* Footer */}
-        <div className="mt-6 text-center text-sm text-gray-500 space-y-2">
-          <p className="font-semibold">Document Classification: CONFIDENTIAL</p>
-          <p>Distribution restricted to authorized personnel only.</p>
-          <p className="text-xs">
-            This document contains proprietary and confidential information.
-            Unauthorized disclosure is prohibited.
-          </p>
-        </div>
-      </main>
+        )}
+      </div>
     </div>
   )
 }
