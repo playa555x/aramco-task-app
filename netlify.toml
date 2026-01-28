@@ -1,9 +1,16 @@
+[build]
+  command = "npm install && npx prisma generate && npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "20"
+
 [[plugins]]
   package = "@netlify/plugin-nextjs"
 
-[build]
-  command = "npm run build"
-  publish = ".next"
+[functions]
+  node_bundler = "esbuild"
+  external_node_modules = ["@prisma/client", "@prisma/engines"]
 
 [[redirects]]
   from = "/*"
