@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: aramco-task-app
+    runtime: node
+    plan: free
+    buildCommand: bun install && bun prisma generate && bun run build
+    startCommand: bun start
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: NODE_VERSION
+        value: "20"
+    autoDeploy: true
